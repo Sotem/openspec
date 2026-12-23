@@ -1,0 +1,80 @@
+# Park flow
+
+Each idea gets its own short-lived branch, a temporary worktree and one pull request. The session's own working directory is never changed: run git with `-C <path>` and run `gh` in a subshell.
+
+## Variables
+
+- `<slug>`, `<summary>`: as chosen in [idea-format.md](idea-format.md).
+- `<repoRoot>`: the main repository root, also when the session runs inside a worktree: the parent directory of `git rev-parse --path-format=absolute --git-common-dir`.
+- `<defaultBranch>`: `git symbolic-ref --short refs/remotes/origin/HEAD` without its `origin/` prefix. If that fails, the `HEAD branch:` value of `git remote show origin`.
+- `<branch>`: `idea/<slug>`.
+- `<worktree>`: `<repoRoot>/worktrees/idea/<slug>`.
+
+## Steps
+
+Copy this checklist and tick each step:
+
+```
+- [ ] 1. Fetch the default branch
+- [ ] 2. Stop if the branch exists
+- [ ] 3. Create the branch in a temporary worktree
+- [ ] 4. Write the idea file
+- [ ] 5. Commit
+- [ ] 6. Push
+- [ ] 7. Open the pull request
+- [ ] 8. Remove the temporary worktree
+- [ ] 9. Delete the local branch
+```
+
+1. Fetch the default branch:
+   ```bash
+   git -C <repoRoot> fetch origin <defaultBranch>
+   ```
+
+2. Stop and report, before creating anything, if `<branch>` exists locally or on `origin`:
+   ```bash
+   git -C <repoRoot> show-ref --verify --quiet refs/heads/<branch>        # exit 0: exists locally
+   git -C <repoRoot> ls-remote --exit-code --heads origin refs/heads/<branch>  # exit 0: exists on origin, exit 2: absent
+   ```
+   Any other exit code means the check itself failed: handle it as in [On failure](#on-failure).
+
+3. Create the branch from the default branch in the temporary worktree, without an upstream:
+   ```bash
+   git -C <repoRoot> worktree add --no-track -b <branch> <worktree> origin/<defaultBranch>
+   ```
+   `--no-track` is required: from a remote-tracking branch, git otherwise sets `origin/<defaultBranch>` as upstream.
+
+4. Write the idea file to `<worktree>/openspec/ideas/<slug>.md` following [idea-format.md](idea-format.md).
+
+5. Commit with the title only, no body and no footer. Commit signing follows the user's git configuration; never bypass it.
+   ```bash
+   git -C <worktree> add openspec/ideas/<slug>.md
+   git -C <worktree> commit -m "idea: <summary>"
+   ```
+
+6. Push and set the upstream to the idea branch:
+   ```bash
+   git -C <worktree> push -u origin <branch>
+   ```
+
+7. Open the pull request to the default branch with the commit title and no body:
+   ```bash
+   (cd <worktree> && gh pr create --base <defaultBranch> --head <branch> --title "idea: <summary>" --body "")
+   ```
+   This is the only provider-specific step. Do not add labels or enable auto-merge; deleting the branch after merge is a provider setting.
+
+8. Remove the temporary worktree:
+   ```bash
+   git -C <repoRoot> worktree remove <worktree>
+   ```
+
+9. Delete the local branch; the pushed branch carries the pull request, and a leftover local branch would stop a later park with the same slug at step 2:
+   ```bash
+   git -C <repoRoot> branch -D <branch>
+   ```
+
+Report the pull request URL to the user.
+
+## On failure
+
+Stop at the failing step and report which step failed, its error, and what already exists (branch, worktree, remote branch, pull request). Do not retry with another slug or clean up without asking.
