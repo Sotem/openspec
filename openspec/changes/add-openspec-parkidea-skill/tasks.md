@@ -3,7 +3,7 @@
 ## 1. Repository setup
 
 - [x] 1.1 Add `.gitignore` ignoring `worktrees/` and verify `git check-ignore worktrees/ai` reports it as ignored
-- [ ] 1.2 Create `skills/openspec-parkidea/` with a `references/` subdirectory and verify both directories exist
+- [x] 1.2 Create `skills/openspec-parkidea/` with a `references/` subdirectory and verify both directories exist
 
 ## 2. Idea format reference
 
