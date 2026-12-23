@@ -23,7 +23,7 @@
 
 ## 5. Integration check
 
-- [ ] 5.1 Verify `npx skills add` discovers `openspec-parkidea` from a local checkout of this branch
+- [x] 5.1 Verify `npx skills add` discovers `openspec-parkidea` from a local checkout of this branch
 - [ ] 5.2 Park a sample idea end to end with the installed skill in a scratch project and verify the resulting idea file matches `references/idea-format.md` and passes as the description input to `openspec-propose` without manual edits
 
 ## Workflow follow-up
