@@ -4,8 +4,7 @@ Each idea gets its own short-lived branch, a temporary worktree and one pull req
 
 ## Variables
 
-- `<slug>`: kebab-cased summary name of the idea.
-- `<summary>`: one-sentence summary of the idea.
+- `<slug>`, `<summary>`: as chosen in [idea-format.md](idea-format.md).
 - `<repoRoot>`: the main repository root, also when the session runs inside a worktree: the parent directory of `git rev-parse --path-format=absolute --git-common-dir`.
 - `<defaultBranch>`: `git symbolic-ref --short refs/remotes/origin/HEAD` without its `origin/` prefix. If that fails, the `HEAD branch:` value of `git remote show origin`.
 - `<branch>`: `idea/<slug>`.
@@ -36,6 +35,7 @@ Copy this checklist and tick each step:
    git -C <repoRoot> show-ref --verify --quiet refs/heads/<branch>        # exit 0: exists locally
    git -C <repoRoot> ls-remote --exit-code --heads origin refs/heads/<branch>  # exit 0: exists on origin, exit 2: absent
    ```
+   Any other exit code means the check itself failed: handle it as in [On failure](#on-failure).
 
 3. Create the branch from the default branch in the temporary worktree, without an upstream:
    ```bash

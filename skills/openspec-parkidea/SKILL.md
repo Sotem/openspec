@@ -13,8 +13,8 @@ Store the idea given as input as `openspec/ideas/<slug>.md` and open a pull requ
 - The idea comes from the input and the current session. Ask only when it is unclear what the idea is.
 - Never change the session's working directory or its branch. All writes happen in a temporary worktree.
 - Never write the proposal format from memory: read it from the CLI each time.
-- Do not check for duplicates, promote the idea, or edit other OpenSpec skills or configuration.
-- `origin` is the change the session is about, or `none`.
+- Only park: duplicate checks, promotion and edits to other OpenSpec skills or configuration are out of scope, so the user picks the idea up later with explore or propose.
+- `origin` is the change the session is about (often the `<change>` in a current branch `ai/<change>`), or `none`.
 
 ## Workflow
 

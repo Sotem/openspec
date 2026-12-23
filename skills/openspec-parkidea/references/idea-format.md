@@ -4,7 +4,7 @@ The idea format is never stored in this skill. It is read from the installed Ope
 
 ## Resolve the schema
 
-Read `schema:` from `openspec/config.yaml` (or `openspec/config.yml`) at the project root. If neither file exists or the key is missing, use `spec-driven`.
+Read `schema:` from `openspec/config.yaml` (or `openspec/config.yml`) in the working tree the session runs in (`git rev-parse --show-toplevel`). If neither file exists or the key is missing, use `spec-driven`.
 
 ## Read the template
 
@@ -36,7 +36,11 @@ Name the schema in the report. Ideas follow the proposal format, so they cannot 
 
 ## Idea file
 
-Path: `openspec/ideas/<slug>.md`, where `<slug>` is a kebab-cased summary name of the idea (for example `offline-sync`).
+Path: `openspec/ideas/<slug>.md`.
+
+Names:
+- `<slug>`: kebab-cased summary name of the idea, for example `offline-sync`.
+- `<summary>`: one-sentence summary of the idea, used in the commit and pull request title.
 
 Layout:
 
