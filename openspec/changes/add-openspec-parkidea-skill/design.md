@@ -33,7 +33,7 @@ The skill resolves the schema from `schema:` in `openspec/config.yaml`, defaulti
 - Template: `openspec templates --schema <schema> --json`, field `.proposal.path`.
 - Instruction: `openspec schema which <schema> --json`, field `.path`; the instruction is the `proposal` artifact's `instruction` in `<path>/schema.yaml`.
 
-If the schema defines no `proposal` artifact, the skill stops and reports it. Project `context` and `rules` are not applied: they govern the proposal written later, not the idea.
+If the session's working tree has no `openspec/` directory, or the schema defines no `proposal` artifact, the skill stops and reports it; it never creates `openspec/` as a side effect. Project `context` and `rules` are not applied: they govern the proposal written later, not the idea.
 
 Alternatives considered: `openspec instructions proposal` returns both in one call but fails without an existing change; embedding the template in the skill would drift from the CLI.
 
@@ -50,7 +50,7 @@ For each idea the skill:
 2. Creates branch `idea/<slug>` from `origin/<defaultBranch>` in the temporary worktree `worktrees/idea/<slug>`, without an upstream pointing at the default branch.
 3. Writes the idea file there and commits it as `idea: <one-sentence summary>` with no body or footer.
 4. Pushes the branch and opens a pull request to the default branch with the same title and no body.
-5. Removes the temporary worktree.
+5. Removes the temporary worktree and deletes the local `idea/<slug>` branch; the pushed branch carries the pull request.
 
 If `idea/<slug>` already exists locally or on `origin`, the skill stops and reports it before creating anything. The session's own working directory is never changed. Pending ideas remain discoverable through the `idea/` branch prefix (`git ls-remote --heads origin 'refs/heads/idea/*'`). Deleting the branch after merge is a git provider setting.
 

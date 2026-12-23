@@ -23,6 +23,7 @@ Copy this checklist and tick each step:
 - [ ] 6. Push
 - [ ] 7. Open the pull request
 - [ ] 8. Remove the temporary worktree
+- [ ] 9. Delete the local branch
 ```
 
 1. Fetch the default branch:
@@ -65,6 +66,11 @@ Copy this checklist and tick each step:
 8. Remove the temporary worktree:
    ```bash
    git -C <repoRoot> worktree remove <worktree>
+   ```
+
+9. Delete the local branch; the pushed branch carries the pull request, and a leftover local branch would stop a later park with the same slug at step 2:
+   ```bash
+   git -C <repoRoot> branch -D <branch>
    ```
 
 Report the pull request URL to the user.

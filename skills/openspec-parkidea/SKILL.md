@@ -18,7 +18,7 @@ Store the idea given as input as `openspec/ideas/<slug>.md` and open a pull requ
 
 ## Workflow
 
-1. Read the proposal format and stop if the schema has none: [references/idea-format.md](references/idea-format.md).
+1. Read the proposal format; stop if the project has no `openspec/` or the schema has no proposal: [references/idea-format.md](references/idea-format.md).
 2. Draft the idea file, choose `<slug>` and `<summary>`: [references/idea-format.md](references/idea-format.md).
 3. Branch, commit, push and open the pull request: [references/park-flow.md](references/park-flow.md).
 4. Report the idea file path and the pull request URL.

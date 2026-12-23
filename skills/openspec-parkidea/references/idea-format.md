@@ -4,6 +4,8 @@ The idea format is never stored in this skill. It is read from the installed Ope
 
 ## Resolve the schema
 
+If the working tree the session runs in (`git rev-parse --show-toplevel`) has no `openspec/` directory, stop and report that the project does not use OpenSpec. Never create `openspec/` as a side effect.
+
 Read `schema:` from `openspec/config.yaml` (or `openspec/config.yml`) in the working tree the session runs in (`git rev-parse --show-toplevel`). If neither file exists or the key is missing, use `spec-driven`.
 
 ## Read the template

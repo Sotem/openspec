@@ -19,7 +19,7 @@
 ## 4. Skill entry point
 
 - [x] 4.1 Write `skills/openspec-parkidea/SKILL.md` with frontmatter `name: openspec-parkidea`, a third-person `description` stating what the skill does and when to use it, and `disable-model-invocation: true`; keep the body to the core rules with an index pointing to `references/idea-format.md` and `references/park-flow.md`, one level deep; verify the frontmatter parses as YAML and every referenced file exists
-- [ ] 4.2 Verify the skill against Claude's skill authoring best practices by scoring it with the `skill-audit` skill and resolving every finding that conflicts with the confirmed design
+- [x] 4.2 Verify the skill against Claude's skill authoring best practices by scoring it with the `skill-audit` skill and resolving every finding that conflicts with the confirmed design
 
 ## 5. Integration check
 
