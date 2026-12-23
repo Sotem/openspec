@@ -25,3 +25,11 @@ The `path` field is the schema directory. Read `<path>/schema.yaml` and take the
 The command prints an "experimental" note on stderr; stdout stays valid JSON.
 
 Do not use `openspec instructions proposal`: it fails when the project has no change.
+
+## Schema without a proposal
+
+Stop and report, without creating a branch or file, when either read finds no proposal:
+- the `openspec templates` output has no `proposal` entry, or
+- `<path>/schema.yaml` has no artifact with `id: proposal`.
+
+Name the schema in the report. Ideas follow the proposal format, so they cannot be parked for that schema.
