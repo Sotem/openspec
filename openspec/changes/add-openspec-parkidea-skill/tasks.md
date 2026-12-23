@@ -13,7 +13,7 @@
 
 ## 3. Park flow reference
 
-- [ ] 3.1 Write `references/park-flow.md` with the steps: determine the default branch, fetch it, stop and report if `idea/<slug>` exists locally or on `origin`, create the branch from `origin/<defaultBranch>` without an upstream to the default branch in `worktrees/idea/<slug>`, write the idea file, commit as `idea: <one-sentence summary>` with no body or footer, push, open a pull request to the default branch with the same title and no body, remove the temporary worktree; verify each git command against `git help` and the pull request command against `gh pr create --help`
+- [x] 3.1 Write `references/park-flow.md` with the steps: determine the default branch, fetch it, stop and report if `idea/<slug>` exists locally or on `origin`, create the branch from `origin/<defaultBranch>` without an upstream to the default branch in `worktrees/idea/<slug>`, write the idea file, commit as `idea: <one-sentence summary>` with no body or footer, push, open a pull request to the default branch with the same title and no body, remove the temporary worktree; verify each git command against `git help` and the pull request command against `gh pr create --help`
 - [ ] 3.2 Run the git steps of `references/park-flow.md` against a scratch repository with a local bare remote and verify: the branch and commit exist on the remote, the commit is signed and has the expected title, an existing `idea/<slug>` branch stops the flow, and the session's working directory and the temporary worktree are left as documented
 
 ## 4. Skill entry point
