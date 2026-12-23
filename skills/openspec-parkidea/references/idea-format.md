@@ -33,3 +33,37 @@ Stop and report, without creating a branch or file, when either read finds no pr
 - `<path>/schema.yaml` has no artifact with `id: proposal`.
 
 Name the schema in the report. Ideas follow the proposal format, so they cannot be parked for that schema.
+
+## Idea file
+
+Path: `openspec/ideas/<slug>.md`, where `<slug>` is a kebab-cased summary name of the idea (for example `offline-sync`).
+
+Layout:
+
+```markdown
+---
+origin: <change-name>
+openspec: <version>
+---
+# <Idea title>
+
+<proposal sections>
+
+## Open questions
+
+<unresolved questions, one bullet each>
+
+## Context
+
+<explore reasoning that produced the idea>
+```
+
+Frontmatter holds exactly two keys:
+- `origin`: the name of the change the idea came from, or `none` when the session was not about a change.
+- `openspec`: the output of `openspec --version`.
+
+Proposal sections: every heading of the template below its top-level `#` title, in template order and at the same heading level. Replace the template's title with `# <Idea title>`. Replace each template comment with content written per the instruction; write `None` under a heading that has nothing to list.
+
+Open questions: what must be resolved before the idea can become a proposal. Leave the section empty when nothing is open: an empty section marks a finished idea, otherwise the idea is raw.
+
+Context: the reasoning, findings and rejected alternatives from the session that produced the idea, so a later explore does not start from scratch.

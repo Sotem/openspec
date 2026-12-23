@@ -9,7 +9,7 @@
 
 - [x] 2.1 Write `references/idea-format.md` covering schema resolution (`schema:` in `openspec/config.yaml`, default `spec-driven`) and the two reads (`openspec templates --schema <schema> --json` → `.proposal.path`; `openspec schema which <schema> --json` → `.path/schema.yaml`, `proposal` artifact `instruction`), and verify each documented command returns the documented field in this repository
 - [x] 2.2 Document the stop-and-report rule for a schema without a `proposal` artifact in `references/idea-format.md`, and verify it by checking that `openspec schema which` resolves a schema whose `schema.yaml` lacks `proposal` to a readable path the rule applies to
-- [ ] 2.3 Document the idea file layout in `references/idea-format.md`: path `openspec/ideas/<slug>.md`, kebab-cased summary slug, frontmatter limited to `origin:` (change name or `none`) and `openspec:` (output of `openspec --version`), template sections in template order, then `## Open questions` and `## Context`, with empty Open questions meaning a finished idea; verify by writing a sample idea from the live template and checking every template heading appears in order
+- [x] 2.3 Document the idea file layout in `references/idea-format.md`: path `openspec/ideas/<slug>.md`, kebab-cased summary slug, frontmatter limited to `origin:` (change name or `none`) and `openspec:` (output of `openspec --version`), template sections in template order, then `## Open questions` and `## Context`, with empty Open questions meaning a finished idea; verify by writing a sample idea from the live template and checking every template heading appears in order
 
 ## 3. Park flow reference
 
