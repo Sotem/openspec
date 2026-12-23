@@ -4,6 +4,7 @@ operations:
     guidance:
       - All work should be done from within a worktree
       - Each finished task should have a commit before continueing
+      - All commit description is in the conventional commit format, in imperative present tense and starts with the task number X.Y after the type, example: "feat: 1.5 add new feature"
 lifecycle:
   actions:
     actual-status:
