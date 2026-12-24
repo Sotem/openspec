@@ -1,24 +1,28 @@
 schema: spec-driven
+context: |
+  # Variables
+  <defaultBranch> = git default branch (main|master)
+  <repoRoot> = root of the repository
+  <branchName> = ai/<openspec-change-name>
+  <worktree> = <repoRoot>/worktrees/<branchName>
 operations:
   apply:
     guidance:
-      - All work should be done from within a worktree
+      - Work only inside the change's worktree
       - Each finished task should have a commit before continuing
-      - 'All commit description is in the conventional commit format, in imperative present tense and starts with the task number X.Y after the type, example: "feat: 1.5 add new feature"'
+      - 'Commit messages use conventional commits, imperative present tense, task number after the type: "<type>: <X.Y> <description>" (e.g. "feat: 1.5 add new feature")'
+  archive:
+    guidance:
+      - Archive only from inside the change's worktree
 lifecycle:
   actions:
     actual-status:
       title: Ensure that we are working in the latest version
       instructions: |
-        # Variables
-        <defaultBranch> = git default branch (master|main)
-
-        # Work
-        - if we are not working from the repository's <defaultBranch> do the following:
-            1. if `[ -n "$(git status --porcelain)" ]` lists changes stop processing and report to the engineer.
-            2. checkout to the repository's <defaultBranch>
+        - if `[ -n "$(git status --porcelain)" ]` lists changes stop processing and ask the engineer how to continue.
+        - if we are not working from the repository's <defaultBranch> checkout to the repository's <defaultBranch>
         - `git pull` to ensure we are creating changes based on the latest state
-        - if changes have been made, ask the engineer how to proceed
+        - if `git pull` brought in new commits, ask the engineer how to proceed
 
     check-duplicates:
       title: Flag overlapping active changes before creating a duplicate
@@ -29,41 +33,27 @@ lifecycle:
     create-worktree:
       title: Create a worktree to isolate changes
       instructions: |
-        All changes are done through worktrees. Never in the repository itself.
-        # Variables
-        <branchName> = ai/<openspec-change-name>
-        <defaultBranch> = git default branch (master/main)
-        <repoRoot> = root of the repository
-        <worktree> = <repoRoot>/worktrees/<branchName>
-
-        # Work
         - `git fetch origin <defaultBranch>`
-        - if <branchName> does not exist: create the branch
-        - create a new worktree, the path is <repoRoot>/worktrees/<branchName>
-        each '/' in the branchname is a subdirectory.
-        each segment in the path that does not yet exist should be created.
-        - Checkout into the worktree
+        - if <branchName> does not exist: `git worktree add -b <branchName> <worktree> origin/<defaultBranch>`
+        - otherwise: `git worktree add <worktree> <branchName>`
+        - `cd` into <worktree>
         - All edits are done inside this worktree
 
     checkout-worktree:
-      title: Check if working from worktree
+      title: Switch to the change's worktree
       instructions: |
-        All changes are done through worktrees. Never in the repository itself.
-        # Variables
-        <branchName> = <AI>/<openspec-change-name>
-        <defaultBranch> = git default branch (master/main)
-        <repoRoot> = root of the repository
-        <worktree> = <repoRoot>/worktrees/<branchName>
-
-        # Work
-        - `git fetch origin <defaultBranch>`
         - if <worktree> does not exist stop your work and report to user
-        - checkout into <worktree>
+        - `cd` into <worktree>
 
     create-pr:
       title: Create a pull request
       instructions: |
-        Create a PR request in Github using the `gh` cli.
+        - Ensure all changes relating to the worktree are committed
+        - Push the changes to origin
+        - If a PR already exists for the current branch (`gh pr view`), skip creating one
+        - Create a PR in GitHub using the `gh` cli:
+          - title in conventional commit format
+          - body is a short summarised description in imperative present tense
   triggers:
     - on: change.create.before
       action: actual-status
@@ -78,5 +68,5 @@ lifecycle:
       action: checkout-worktree
       mode: auto
     - on: change.archive.completed
-      action: create-pr 
+      action: create-pr
       mode: auto
