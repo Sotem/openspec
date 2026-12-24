@@ -42,7 +42,13 @@ Path: `openspec/ideas/<slug>.md`.
 
 Names:
 - `<slug>`: kebab-cased summary name of the idea, for example `offline-sync`.
-- `<summary>`: one-sentence summary of the idea, used in the commit and pull request title.
+- `<summary>`: one-sentence summary of the idea, used in its commit title and, for a single idea, the pull request title.
+
+When the input holds several ideas, each idea keeps its own `<slug>`, `<summary>` and file, and the batch gets two more names:
+- `<batchSummary>`: one-sentence summary covering all ideas of the batch, used in the pull request title.
+- `<batchSlug>`: kebab-cased form of `<batchSummary>`, used in the branch name.
+
+Every `<slug>` must be unique within the input, and no idea may be parked whose `openspec/ideas/<slug>.md` already exists on the default branch. Both rules apply to a single idea and to a batch, and are checked before any branch or file is created: [park-flow.md](park-flow.md), step 2.
 
 Layout:
 
