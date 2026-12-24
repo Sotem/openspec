@@ -20,7 +20,7 @@
 
 ## 4. Integration check
 
-- [ ] 4.1 Park two sample ideas in one run with the installed skill in a scratch project and verify one pull request titled `idea: <batchSummary>` with an empty body holds one commit per idea, and each idea file matches `references/idea-format.md`
+- [x] 4.1 Park two sample ideas in one run with the installed skill in a scratch project and verify one pull request titled `idea: <batchSummary>` with an empty body holds one commit per idea, and each idea file matches `references/idea-format.md`
 
 ## Workflow follow-up
 
