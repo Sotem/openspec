@@ -1,14 +1,15 @@
 # Park flow
 
-Each idea gets its own short-lived branch, a temporary worktree and one pull request. The session's own working directory is never changed: run git with `-C <path>` and run `gh` in a subshell.
+One run parks one idea or a batch of several on one short-lived branch, in one temporary worktree, with one pull request. The session's own working directory is never changed: run git with `-C <path>` and run `gh` in a subshell.
 
 ## Variables
 
-- `<slug>`, `<summary>`: as chosen in [idea-format.md](idea-format.md).
+- `<slug>`, `<summary>`, `<batchSlug>`, `<batchSummary>`: as chosen in [idea-format.md](idea-format.md).
 - `<repoRoot>`: the main repository root, also when the session runs inside a worktree: the parent directory of `git rev-parse --path-format=absolute --git-common-dir`.
 - `<defaultBranch>`: `git symbolic-ref --short refs/remotes/origin/HEAD` without its `origin/` prefix. If that fails, the `HEAD branch:` value of `git remote show origin`.
-- `<branch>`: `idea/<slug>`.
-- `<worktree>`: `<repoRoot>/worktrees/idea/<slug>`.
+- `<branch>`: `idea/<slug>` for a single idea, `idea/<batchSlug>` for several.
+- `<worktree>`: `<repoRoot>/worktrees/<branch>`.
+- `<title>`: `idea: <summary>` for a single idea, `idea: <batchSummary>` for several.
 
 ## Steps
 
@@ -57,9 +58,9 @@ Copy this checklist and tick each step:
    git -C <worktree> push -u origin <branch>
    ```
 
-7. Open the pull request to the default branch with the commit title and no body:
+7. Open the pull request to the default branch with `<title>` and no body:
    ```bash
-   (cd <worktree> && gh pr create --base <defaultBranch> --head <branch> --title "idea: <summary>" --body "")
+   (cd <worktree> && gh pr create --base <defaultBranch> --head <branch> --title "<title>" --body "")
    ```
    This is the only provider-specific step. Do not add labels or enable auto-merge; deleting the branch after merge is a provider setting.
 
@@ -68,7 +69,7 @@ Copy this checklist and tick each step:
    git -C <repoRoot> worktree remove <worktree>
    ```
 
-9. Delete the local branch; the pushed branch carries the pull request, and a leftover local branch would stop a later park with the same slug at step 2:
+9. Delete the local branch; the pushed branch carries the pull request, and a leftover local branch would stop a later park with the same branch name at step 2:
    ```bash
    git -C <repoRoot> branch -D <branch>
    ```

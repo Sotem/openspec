@@ -7,7 +7,7 @@
 
 ## 2. Park flow reference
 
-- [ ] 2.1 Make `<branch>`, `<worktree>` and the pull request title mode dependent in `references/park-flow.md`: `idea/<slug>` and `idea: <summary>` for one idea, `idea/<batchSlug>`, `worktrees/idea/<batchSlug>` and `idea: <batchSummary>` with an empty body for several; verify the flow describes one branch, one worktree and one pull request per run
+- [x] 2.1 Make `<branch>`, `<worktree>` and the pull request title mode dependent in `references/park-flow.md`: `idea/<slug>` and `idea: <summary>` for one idea, `idea/<batchSlug>`, `worktrees/idea/<batchSlug>` and `idea: <batchSummary>` with an empty body for several; verify the flow describes one branch, one worktree and one pull request per run
 - [ ] 2.2 Add the collision checks to the stop step of `references/park-flow.md`: duplicate slugs in the input, and `git -C <repoRoot> cat-file -e origin/<defaultBranch>:openspec/ideas/<slug>.md` per idea, alongside the existing branch check; verify the `cat-file` exit codes for an existing and a missing path against `git help cat-file` and a local run
 - [ ] 2.3 Turn the write and commit steps of `references/park-flow.md` into a per-idea loop in input order, with push, pull request, worktree removal and local branch deletion once after the last commit, and update the checklist to match; verify each idea yields exactly one commit holding only its idea file
 - [ ] 2.4 Extend "On failure" in `references/park-flow.md` for a failing idea in a batch: stop at that idea and report it, its error, the ideas already committed, and the worktree and local branch, without retry, skip or cleanup; verify the section states nothing is pushed before the last commit
