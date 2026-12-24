@@ -17,7 +17,7 @@ Copy this checklist and tick each step:
 
 ```
 - [ ] 1. Fetch the default branch
-- [ ] 2. Stop if the branch exists
+- [ ] 2. Stop on an existing branch, duplicate slug or existing idea file
 - [ ] 3. Create the branch in a temporary worktree
 - [ ] 4. Write the idea file
 - [ ] 5. Commit
@@ -38,6 +38,12 @@ Copy this checklist and tick each step:
    git -C <repoRoot> ls-remote --exit-code --heads origin refs/heads/<branch>  # exit 0: exists on origin, exit 2: absent
    ```
    Any other exit code means the check itself failed: handle it as in [On failure](#on-failure).
+
+   Also stop and report, before creating anything, if two ideas in the input share a `<slug>`, or if any idea's file already exists on the default branch:
+   ```bash
+   git -C <repoRoot> cat-file -e origin/<defaultBranch>:openspec/ideas/<slug>.md 2>/dev/null  # exit 0: exists, non-zero: absent
+   ```
+   Step 1 fetched `origin/<defaultBranch>`, so a non-zero exit here means the file is absent. Run it once per idea and name every idea that collides.
 
 3. Create the branch from the default branch in the temporary worktree, without an upstream:
    ```bash
