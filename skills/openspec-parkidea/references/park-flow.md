@@ -19,8 +19,8 @@ Copy this checklist and tick each step:
 - [ ] 1. Fetch the default branch
 - [ ] 2. Stop on an existing branch, duplicate slug or existing idea file
 - [ ] 3. Create the branch in a temporary worktree
-- [ ] 4. Write the idea file
-- [ ] 5. Commit
+- [ ] 4. Write the idea file (per idea)
+- [ ] 5. Commit the idea (per idea)
 - [ ] 6. Push
 - [ ] 7. Open the pull request
 - [ ] 8. Remove the temporary worktree
@@ -51,9 +51,11 @@ Copy this checklist and tick each step:
    ```
    `--no-track` is required: from a remote-tracking branch, git otherwise sets `origin/<defaultBranch>` as upstream.
 
+Steps 4 and 5 run once per idea, in input order, so each commit holds exactly one idea file. Steps 6 to 9 run once, after the last commit.
+
 4. Write the idea file to `<worktree>/openspec/ideas/<slug>.md` following [idea-format.md](idea-format.md).
 
-5. Commit with the title only, no body and no footer. Commit signing follows the user's git configuration; never bypass it.
+5. Commit the idea with its title only, no body and no footer. Commit signing follows the user's git configuration; never bypass it.
    ```bash
    git -C <worktree> add openspec/ideas/<slug>.md
    git -C <worktree> commit -m "idea: <summary>"
