@@ -2,7 +2,7 @@
 
 ## 1. Idea format reference
 
-- [ ] 1.1 Document `<batchSummary>` and `<batchSlug>` in `skills/openspec-parkidea/references/idea-format.md` next to `<slug>` and `<summary>`, stating they are chosen only when the input holds several ideas and that each idea keeps its own slug and summary; verify the reference names all four and the idea file layout is unchanged
+- [x] 1.1 Document `<batchSummary>` and `<batchSlug>` in `skills/openspec-parkidea/references/idea-format.md` next to `<slug>` and `<summary>`, stating they are chosen only when the input holds several ideas and that each idea keeps its own slug and summary; verify the reference names all four and the idea file layout is unchanged
 - [ ] 1.2 Document in `references/idea-format.md` that slugs must be unique within a batch and that an idea whose `openspec/ideas/<slug>.md` exists on the default branch cannot be parked; verify by reading the reference that both rules apply before any branch or file is created and in both modes
 
 ## 2. Park flow reference

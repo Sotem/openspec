@@ -42,7 +42,11 @@ Path: `openspec/ideas/<slug>.md`.
 
 Names:
 - `<slug>`: kebab-cased summary name of the idea, for example `offline-sync`.
-- `<summary>`: one-sentence summary of the idea, used in the commit and pull request title.
+- `<summary>`: one-sentence summary of the idea, used in its commit title and, for a single idea, the pull request title.
+
+When the input holds several ideas, each idea keeps its own `<slug>`, `<summary>` and file, and the batch gets two more names:
+- `<batchSummary>`: one-sentence summary covering all ideas of the batch, used in the pull request title.
+- `<batchSlug>`: kebab-cased form of `<batchSummary>`, used in the branch name.
 
 Layout:
 
