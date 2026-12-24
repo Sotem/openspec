@@ -48,6 +48,8 @@ When the input holds several ideas, each idea keeps its own `<slug>`, `<summary>
 - `<batchSummary>`: one-sentence summary covering all ideas of the batch, used in the pull request title.
 - `<batchSlug>`: kebab-cased form of `<batchSummary>`, used in the branch name.
 
+Every `<slug>` must be unique within the input, and no idea may be parked whose `openspec/ideas/<slug>.md` already exists on the default branch. Both rules apply to a single idea and to a batch, and are checked before any branch or file is created: [park-flow.md](park-flow.md), step 2.
+
 Layout:
 
 ```markdown
