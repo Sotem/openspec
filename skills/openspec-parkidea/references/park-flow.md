@@ -87,3 +87,5 @@ Report the pull request URL to the user.
 ## On failure
 
 Stop at the failing step and report which step failed, its error, and what already exists (branch, worktree, remote branch, pull request). Do not retry with another slug or clean up without asking.
+
+If steps 4 or 5 fail for an idea in a batch, stop at that idea: do not skip it or continue with the next one. Nothing is pushed before the last commit, so report the failing idea and its error, the ideas already committed, and that the worktree and local branch exist with nothing on `origin`.
