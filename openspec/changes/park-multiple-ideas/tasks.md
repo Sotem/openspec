@@ -16,7 +16,7 @@
 ## 3. Skill entry point
 
 - [x] 3.1 Update `skills/openspec-parkidea/SKILL.md` so the description and workflow cover one or several ideas (one branch and pull request per run, one commit per idea), keeping the body minimal with the index to `references/`; verify the frontmatter parses as YAML and every referenced file exists
-- [ ] 3.2 Score the updated skill with the `skill-audit` skill and resolve every finding that conflicts with the confirmed design; verify the audit reports no unresolved conflict
+- [x] 3.2 Score the updated skill with the `skill-audit` skill and resolve every finding that conflicts with the confirmed design; verify the audit reports no unresolved conflict
 
 ## 4. Integration check
 

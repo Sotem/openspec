@@ -4,7 +4,7 @@ description: Parks one or several ideas from the current session as OpenSpec ide
 disable-model-invocation: true
 ---
 
-# Park an idea
+# Park ideas
 
 Store each idea given as input as `openspec/ideas/<slug>.md` and open one pull request for all of them.
 
@@ -13,7 +13,7 @@ Store each idea given as input as `openspec/ideas/<slug>.md` and open one pull r
 - Ideas come from the input and the current session. Ask only when it is unclear what the ideas are or how many there are.
 - Never change the session's working directory or its branch. All writes happen in a temporary worktree.
 - Never write the proposal format from memory: read it from the CLI each time.
-- Only park: duplicate checks, promotion and edits to other OpenSpec skills or configuration are out of scope, so the user picks the idea up later with explore or propose.
+- Only park: duplicate checks against changes, specs or the content of other ideas, promotion and edits to other OpenSpec skills or configuration are out of scope, so the user picks the idea up later with explore or propose.
 - `origin` is the change the session is about (often the `<change>` in a current branch `ai/<change>`), or `none`.
 
 ## Workflow
