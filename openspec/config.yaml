@@ -10,7 +10,7 @@ operations:
     guidance:
       - Work only inside the change's worktree
       - Each finished task should have a commit before continuing
-      - 'Commit messages use conventional commits, imperative present tense, task number after the type: "<type>: <X.Y> <description>" (e.g. "feat: 1.5 add new feature")'
+      - 'Commit messages put the task number before the description: "<X.Y> <description>" (e.g. "1.5 add new feature")'
   archive:
     guidance:
       - Archive only from inside the change's worktree
@@ -52,7 +52,6 @@ lifecycle:
         - Push the changes to origin
         - If a PR already exists for the current branch (`gh pr view`), skip creating one
         - Create a PR in GitHub using the `gh` cli:
-          - title in conventional commit format
           - body is a short summarised description in imperative present tense
   triggers:
     - on: change.create.before
