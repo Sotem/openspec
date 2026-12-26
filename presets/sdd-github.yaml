@@ -1,0 +1,68 @@
+schema: spec-driven
+
+operations:
+  apply:
+    guidance:
+      - Work only inside the change's worktree
+      - Each finished task should have a commit before continuing
+      - 'Commit messages use conventional commits, imperative present tense, task number after the type: "<type>: <X.Y> <description>" (e.g. "feat: 1.5 add new feature")'
+  archive:
+    guidance:
+      - Archive only from inside the change's worktree
+
+lifecycle:
+  actions:
+    actual-status:
+      title: Ensure that we are working in the latest version
+      instructions: |
+        - if `[ -n "$(git status --porcelain)" ]` lists changes stop processing and ask the engineer how to continue.
+        - if we are not working from the repository's <defaultBranch> checkout to the repository's <defaultBranch>
+        - `git pull` to ensure we are creating changes based on the latest state
+        - if `git pull` brought in new commits, ask the engineer how to proceed
+
+    check-duplicates:
+      title: Flag overlapping active changes before creating a duplicate
+      instructions: |
+        - Check against the existing changes and see if there are any potential duplicates/overlap
+        - If overlap or duplicates have been found ask the engineer how to proceed
+
+    create-worktree:
+      title: Create a worktree to isolate changes
+      instructions: |
+        - `git fetch origin <defaultBranch>`
+        - if <branchName> does not exist: `git worktree add -b <branchName> <worktree> origin/<defaultBranch>`
+        - otherwise: `git worktree add <worktree> <branchName>`
+        - `cd` into <worktree>
+        - All edits are done inside this worktree
+
+    checkout-worktree:
+      title: Switch to the change's worktree
+      instructions: |
+        - if <worktree> does not exist stop your work and report to user
+        - `cd` into <worktree>
+
+    create-pr:
+      title: Create a pull request
+      instructions: |
+        - Ensure all changes relating to the worktree are committed
+        - Push the changes to origin
+        - If a PR already exists for the current branch (`gh pr view`), skip creating one
+        - Create a PR in GitHub using the `gh` cli:
+          - title in conventional commit format
+          - body is a short summarised description in imperative present tense
+  triggers:
+    - on: change.create.before
+      action: actual-status
+      mode: auto
+    - on: change.create.before
+      action: check-duplicates
+      mode: auto
+    - on: change.create.before
+      action: create-worktree
+      mode: auto
+    - on: change.apply.before
+      action: checkout-worktree
+      mode: auto
+    - on: change.archive.completed
+      action: create-pr
+      mode: auto
