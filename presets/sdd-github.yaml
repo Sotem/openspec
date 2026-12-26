@@ -1,5 +1,12 @@
 schema: spec-driven
 
+context: |
+  # Variables
+  <defaultBranch> = git default branch (main|master)
+  <repoRoot> = root of the repository
+  <branchName> = ai/<openspec-change-name>
+  <worktree> = <repoRoot>/worktrees/<branchName>
+
 operations:
   apply:
     guidance:
